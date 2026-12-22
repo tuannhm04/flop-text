@@ -2,6 +2,8 @@
 
 A small command-line app that translates, summarizes and answers questions using FLOP devnet inference. It can also show how each call settled on chain. It's an unofficial community tool, not made by Flop Labs. Devnet FLOP has no value.
 
+flop-text is built for Devnet. For FLOP Testnet, see the [chat](https://flop.trackingport.com/chat) and the [TrackingPort API](https://github.com/tuannhm04/flop-trackingport-api).
+
 Requires Node 20 or newer.
 
 ```bash
@@ -46,7 +48,7 @@ The exit code is 0 on success, 1 when FLOP or the network fails, and 2 for a usa
 | `gateway` (default) | A gateway API key | The gateway account `5GsXb3…`, not your wallet ([issue 133](https://github.com/flop-labs/network/issues/133)) |
 | `direct` | Your own wallet, through the official `flop session run` | Your wallet |
 
-The gateway receipt's `cost_flop` is the amount reserved. What the miner was actually paid shows in `flop-text channel` or at [flop.trackingport.com/channel](https://flop.trackingport.com/channel). FLOP also takes a 1% audit fee at settlement.
+The gateway receipt's `cost_flop` is the amount reserved. What the miner was actually paid shows in `flop-text channel` or at [flop.trackingport.com/channel?net=devnet](https://flop.trackingport.com/channel?net=devnet). FLOP also takes a 1% audit fee at settlement.
 
 ## Direct mode
 
@@ -55,7 +57,7 @@ export FLOP_KEYSTORE=/path/to/keystore.json FLOP_PASSWORD_ENV=FLOP_KEY_PASSWORD
 node flop-text.mjs ask "Hello" --mode direct --miner 5... --endpoint https://miner.example/session --max-flop 0.5
 ```
 
-- Direct mode needs `@flop-labs/cli` 0.4.1 or newer on PATH, or set `FLOP_CLI`.
+- Direct mode needs a current `@flop-labs/cli` on PATH, or set `FLOP_CLI`. CLI 0.8.3 and older refuse the current devnet runtime (1014057 on December 22, 2026).
 - `--max-flop` caps the escrow, defaults to 0.5, and is refused above 5.
 - It needs a miner that serves the model and exposes its session endpoint. As of November 10, 2026, devnet miners don't publish one, so direct mode works only with a miner whose operator gives you the endpoint.
 - If a run fails, flop-text prints the channel ID when it can. Check that channel before you retry.
